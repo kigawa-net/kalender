@@ -1,0 +1,16 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: kalender-issuer
+spec:
+  acme:
+    email: letsencrypt@kigawa.net
+    privateKeySecretRef:
+      name: kalender-issuer
+    server: https://acme-v02.api.letsencrypt.org/directory
+    solvers:
+      - dns01:
+          cloudflare:
+            apiTokenSecretRef:
+              key: api-token
+              name: cloudflare-token
