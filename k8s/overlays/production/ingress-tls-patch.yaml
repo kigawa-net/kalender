@@ -3,7 +3,7 @@ kind: Ingress
 metadata:
   name: kalender-api
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/issuer: kalender-issuer
 spec:
   tls:
     - hosts:
