@@ -44,7 +44,10 @@ jobs:
         run: ./gradlew :app:testDebugUnitTest
 
       - name: Upload test report
-        if: always()
+        # Forgejo は GHES 扱いで upload-artifact@v4 が必ず失敗する
+        # ("@actions/artifact v2.0.0+ ... not currently supported on GHES")。
+        # テストレポートは補助的なので GitHub でのみ上げる。
+        if: always() && github.server_url == 'https://github.com'
         uses: actions/upload-artifact@v4
         with:
           name: test-report

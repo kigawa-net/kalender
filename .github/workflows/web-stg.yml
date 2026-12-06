@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   build-web:
+    if: github.server_url == 'https://github.com'
     name: Build Web
     runs-on: ubuntu-latest
     steps:
@@ -84,6 +85,7 @@ jobs:
           retention-days: 7
 
   deploy-staging:
+    if: github.server_url == 'https://github.com'
     name: Deploy to Staging
     needs: build-web
     runs-on: ubuntu-latest

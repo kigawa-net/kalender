@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   build-and-test:
+    if: github.server_url == 'https://github.com'
     name: Build and Test
     runs-on: ubuntu-latest
     steps:
@@ -72,10 +73,10 @@ jobs:
           retention-days: 7
 
   deploy-staging:
+    if: github.server_url == 'https://github.com' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Deploy to Staging
     needs: build-and-test
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Download Release AAB
         uses: actions/download-artifact@v4

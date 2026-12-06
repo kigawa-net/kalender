@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   build-web:
+    if: github.server_url == 'https://github.com'
     name: Build Web
     runs-on: ubuntu-latest
     steps:
@@ -90,6 +91,7 @@ jobs:
           retention-days: 30
 
   deploy-production:
+    if: github.server_url == 'https://github.com'
     name: Deploy to Production
     needs: build-web
     runs-on: ubuntu-latest
