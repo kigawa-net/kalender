@@ -24,7 +24,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: https://github.com/android-actions/setup-android@v3
+        # Forgejo の acts は data.forgejo.org のミラーを先に見に行くが、
+        # このアクションはミラーに無く 404 になる。完全 URL なら github.com
+        # から直接 clone される(dind から github.com への疎通は実測済み)。
         with:
           packages: platform-tools platforms;android-36 build-tools;36.0.0 ndk;27.2.12479018
 

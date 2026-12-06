@@ -25,7 +25,10 @@ jobs:
           cache: gradle
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: https://github.com/android-actions/setup-android@v3
+        # Forgejo の acts は data.forgejo.org のミラーを先に見に行くが、
+        # このアクションはミラーに無く 404 になる。完全 URL なら github.com
+        # から直接 clone される(dind から github.com への疎通は実測済み)。
         with:
           api-level: 36
           ndk-version: r27c
