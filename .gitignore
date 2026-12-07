@@ -16,3 +16,10 @@
 local.properties
 /.tools
 .wrangler/
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.crash.log
