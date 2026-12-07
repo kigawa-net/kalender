@@ -39,7 +39,10 @@ jobs:
       - name: Read Harbor credentials from OpenBao
         uses: hashicorp/vault-action@v3
         with:
-          url: ${{ vars.OPENBAO_ADDR }}
+          # Forgejo の variables API は読み取り専用 (POST/PATCH 405) のため、
+          # Forgejo 側に variable が無い。GitHub 側は Terraform 管理の
+          # OPENBAO_ADDR を使う。どちらも同じ URL を指す。
+          url: ${{ vars.OPENBAO_ADDR || 'https://bao.kigawa.net' }}
           method: jwt
           path: jwt
           role: kalender-github-actions
@@ -91,7 +94,7 @@ jobs:
       - name: Read Kubernetes credentials from OpenBao
         uses: hashicorp/vault-action@v3
         with:
-          url: ${{ vars.OPENBAO_ADDR }}
+          url: ${{ vars.OPENBAO_ADDR || 'https://bao.kigawa.net' }}
           method: jwt
           path: jwt
           role: kalender-github-actions
