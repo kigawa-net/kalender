@@ -6,5 +6,4 @@ resources:
   - api-service.yaml
   - ingress.yaml
   - issuer.yaml
-  - kalender-api-bws.yaml
   - kalender-api-sa.yaml
